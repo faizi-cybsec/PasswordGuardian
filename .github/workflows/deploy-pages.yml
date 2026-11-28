@@ -8,6 +8,7 @@ on:
     paths:
       - "WEB/**"
       - ".github/workflows/deploy-pages.yml"
+
   workflow_dispatch:
 
 permissions:
@@ -16,16 +17,16 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: true
 
 jobs:
   deploy:
+    runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
-    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
@@ -35,9 +36,9 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload website
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
-          path: WEB
+          path: ./WEB
 
       - name: Deploy website
         id: deployment
