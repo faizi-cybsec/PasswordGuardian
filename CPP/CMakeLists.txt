@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Point CMake to your new headers folder
-include_directories(include)
+include_directories(Include)
 
 # Find all source files inside the src folder
 file(GLOB SOURCES "src/*.cpp")
