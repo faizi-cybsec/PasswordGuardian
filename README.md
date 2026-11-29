@@ -10,9 +10,14 @@
 <img width="750" height="961" alt="Screenshot 2026-09-25 234637" src="https://github.com/user-attachments/assets/0d534ad5-edce-4db1-b589-519294661f4d" />
 
 <p>
-  A terminal-based cybersecurity tool for analyzing password strength,
+  A cybersecurity toolkit for analyzing password strength,
   estimating entropy and crack resistance, generating secure passwords,
-  and checking passwords against known breach data.
+  and checking passwords against known breach data.<br>
+  Available as a <strong>C++17 terminal app</strong> and as a <strong>free web tool</strong>.
+</p>
+
+<p>
+  <a href="https://faizi-cybsec.github.io/PasswordGuardian/"><strong>🌐 Try the Web Version</strong></a>
 </p>
 
 <p>
@@ -31,6 +36,7 @@
 </p>
 
 <p>
+  <a href="#-web-version">Web Version</a> •
   <a href="#-features">Features</a> •
   <a href="#-installation">Installation</a> •
   <a href="#-usage">Usage</a> •
@@ -45,7 +51,7 @@
 
 ## 🛡️ Overview
 
-**Password Guardian** is a C++ based password security toolkit designed to help users understand and improve password security through practical analysis.
+**Password Guardian** is a password security toolkit, available as a C++ terminal application and as a browser-based web tool, designed to help users understand and improve password security through practical analysis.
 
 Instead of simply telling you whether a password is "strong" or "weak", Password Guardian examines multiple security characteristics such as:
 
@@ -59,6 +65,36 @@ Instead of simply telling you whether a password is "strong" or "weak", Password
 It also provides a password generator, security recommendations, and an educational attack simulation designed to demonstrate why weak passwords are dangerous.
 
 > **Password Guardian is an educational security tool. It is designed to help users understand password security and make better password choices.**
+
+---
+
+## 🌐 Web Version
+
+The same tool now runs in the browser, with no installation:
+
+👉 **https://faizi-cybsec.github.io/PasswordGuardian/**
+
+The web version is a rule-for-rule port of the C++ application. It uses the same common-password list, pattern checks, scoring model, entropy calculation, crack-time estimates, generator profiles, attack simulations and security facts.
+
+| Menu | What it does |
+| ---- | ------------ |
+| **[1] Analyze Password** | Score out of 100, grade, threat level, entropy, patterns, crack times, recommendations and a security checklist |
+| **[2] Generate Password** | Easy, Medium, Strong, Military and Custom profiles, 1 to 10 unique passwords |
+| **[3] Breach Database** | Live Have I Been Pwned check using k-anonymity |
+| **[4] Attack Simulator** | Educational dictionary, hybrid, rainbow table, GPU and brute-force simulations |
+| **[5] Security Tips** | Core protection rules and cyber security facts |
+| **[6] About** | Project information and responsible use |
+
+**Privacy:** passwords are analyzed entirely in your browser and are never stored. The breach check hashes the password locally with SHA-1 and sends only the first 5 characters of the hash.
+
+The site is plain HTML, CSS and JavaScript (no frameworks, no build step) in the [`WEB`](WEB) folder and is published automatically with GitHub Pages by the `deploy-pages` workflow whenever `WEB/` changes on `main`.
+
+To run it locally, open `WEB/index.html` in a browser, or serve the folder:
+
+```bash
+cd WEB
+python -m http.server 8000
+```
 
 ---
 
@@ -176,7 +212,7 @@ Examples include:
 
 ### 💻 Terminal Interface
 
-Password Guardian is designed around a terminal-based interface with ANSI styling.
+The C++ version is designed around a terminal-based interface with ANSI styling.
 
 The interface focuses on:
 
@@ -249,10 +285,12 @@ The result is intended to give users a broader understanding of password securit
 
 | Technology               | Purpose                                             |
 | ------------------------ | --------------------------------------------------- |
-| **C++17**                | Core application                                    |
+| **C++17**                | Core terminal application                           |
+| **HTML / CSS / JavaScript** | Web version (no frameworks or build step)        |
+| **GitHub Pages / Actions**  | Automatic deployment of the web version          |
 | **CMake**                | Build configuration                                 |
 | **SHA-1**                | Password hash generation for Pwned Passwords lookup |
-| **HTTP/REST API**        | Breach-data integration                             |
+| **HTTP/REST API**        | Breach-data integration (curl in C++, fetch in JS)  |
 | **ANSI Escape Codes**    | Terminal styling                                    |
 | **Standard C++ Library** | Core utilities and data processing                  |
 
@@ -263,29 +301,40 @@ The result is intended to give users a broader understanding of password securit
 ```text
 PasswordGuardian/
 │
-├── include/
-│   ├── AttackSimulator.h
-|   ├── Entropy.h
-|   ├── HIBP.h
-|   ├── PasswordAnalyzer.h
-|   ├── PasswordGenerator.h
-│   └── Utils.h
+├── CPP/                         # C++17 terminal application
+│   ├── Include/
+│   │   ├── AttackSimulator.h
+│   │   ├── Entropy.h
+│   │   ├── HIBP.h
+│   │   ├── PasswordAnalyzer.h
+│   │   ├── PasswordGenerator.h
+│   │   └── Utils.h
+│   ├── src/
+│   │   ├── AttackSimulator.cpp
+│   │   ├── Entropy.cpp
+│   │   ├── HIBP.cpp
+│   │   ├── PasswordAnalyzer.cpp
+│   │   ├── PasswordGenerator.cpp
+│   │   ├── Utils.cpp
+│   │   └── main.cpp
+│   └── CMakeLists.txt
 │
-├── src/
-│   ├── AttackSimulator.cpp
-|   ├── Entropy.cpp
-|   ├── HIBP.cpp
-|   ├── PasswordAnalyzer.cpp
-|   ├── PasswordGenerator.cpp
-|   ├── Utils.cpp
-│   └── main.cpp
+├── WEB/                         # Web version (GitHub Pages)
+│   ├── index.html               # page structure
+│   ├── style.css                # styles, light and dark themes
+│   └── JS/
+│       ├── data.js              # common passwords and cyber facts
+│       ├── core.js              # analysis, entropy, scoring, generator, SHA-1, breach check
+│       └── app.js               # interface and routing
 │
-├── CMakeLists.txt
+├── .github/workflows/
+│   └── deploy-pages.yml         # publishes WEB/ to GitHub Pages
+│
 ├── README.md
 └── LICENSE
 ```
 
-The project separates headers and implementation files to keep the codebase organized and maintainable.
+The C++ project separates headers and implementation files, and the web version separates structure, styling, data, logic and interface code, to keep both codebases organized and maintainable.
 
 ---
 
@@ -328,18 +377,20 @@ git --version
 
 ---
 
+> This section covers the **C++ terminal application**. To use the web version, just open the [live site](https://faizi-cybsec.github.io/PasswordGuardian/).
+
 # 📥 Clone the Repository
 
 ```bash
 git clone https://github.com/faizi-cybsec/PasswordGuardian.git
-cd PasswordGuardian
+cd PasswordGuardian/CPP
 ```
 
 ---
 
 # 🔨 Build
 
-Create a build directory:
+From the `CPP` folder, create a build directory:
 
 ```bash
 mkdir build
@@ -403,9 +454,10 @@ A typical workflow looks like:
 │                                             │
 │  [1] Analyze Password                       │
 │  [2] Generate Password                      │
-│  [3] Check Password Exposure                │
-│  [4] Attack Simulation                      │
-│  [5] Security Recommendations               │
+│  [3] Breach Database                        │
+│  [4] Attack Simulator                       │
+│  [5] Security Tips                          │
+│  [6] About                                  │
 │  [0] Exit                                   │
 │                                             │
 └─────────────────────────────────────────────┘
@@ -441,7 +493,7 @@ The exact output depends on the password and the current implementation.
 
 # 🌐 Pwned Passwords Privacy
 
-Password Guardian's breach-checking functionality is designed around the **Have I Been Pwned Pwned Passwords range API**.
+Password Guardian's breach-checking functionality (in both the C++ and web versions) is designed around the **Have I Been Pwned Pwned Passwords range API**.
 
 The process can be summarized as:
 
@@ -546,9 +598,9 @@ Explore concepts such as:
 
 Apply security concepts while building a real software project.
 
-### 4. Build a Practical CLI Security Tool
+### 4. Build Practical Security Tools
 
-Create something that can be compiled, executed, tested, and extended rather than remaining purely theoretical.
+Create something that can be compiled, executed, tested, and extended rather than remaining purely theoretical, and make it reachable to anyone through a browser.
 
 ---
 
@@ -556,6 +608,8 @@ Create something that can be compiled, executed, tested, and extended rather tha
 
 Future improvements may include:
 
+* [x] Web version published with GitHub Pages
+* [ ] Automated tests that compare the web and C++ analyzers
 * [ ] More advanced password-strength heuristics
 * [ ] Improved password-generation profiles
 * [ ] More detailed analysis reports
@@ -664,8 +718,7 @@ Please open an issue:
 When reporting a bug, include:
 
 * Operating system
-* Compiler
-* CMake version
+* Compiler and CMake version (C++ version) or browser and version (web version)
 * Steps to reproduce
 * Expected behavior
 * Actual behavior
@@ -683,7 +736,7 @@ Password Guardian is intended for:
 * Password-security awareness
 * Authorized security testing
 * Personal security experimentation
-* C++ security development
+* C++ and web security development
 * Security research in controlled environments
 
 The developer does not encourage unauthorized access, credential theft, password attacks against third-party systems, or other illegal activity.
@@ -720,7 +773,7 @@ The Pwned Passwords API provides a privacy-preserving range-search mechanism usi
 
 # 👨‍💻 Author
 
-**Faizan Ahmed**
+**Faizan Ahmad**
 
 Cybersecurity Student | Security Research & Defensive Security
 
@@ -737,6 +790,8 @@ https://www.linkedin.com/in/faizi-cybsec/
 ### 🔐 Password Guardian
 
 **Analyze • Generate • Verify • Protect**
+
+[Try the web version](https://faizi-cybsec.github.io/PasswordGuardian/) · [Report an issue](https://github.com/faizi-cybsec/PasswordGuardian/issues)
 
 If you find this project useful, consider giving it a ⭐ on GitHub.
 
