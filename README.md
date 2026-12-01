@@ -773,7 +773,7 @@ The Pwned Passwords API provides a privacy-preserving range-search mechanism usi
 
 # 👨‍💻 Author
 
-**Faizan Ahmad**
+**Faizan Ahmed**
 
 Cybersecurity Student | Security Research & Defensive Security
 
