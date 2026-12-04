@@ -10,7 +10,7 @@
 <img width="750" height="961" alt="Screenshot 2026-09-25 234637" src="https://github.com/user-attachments/assets/0d534ad5-edce-4db1-b589-519294661f4d" />
 
 <p>
-  A cybersecurity toolkit for analyzing password strength,
+  A cybersecurity Toolkit for analyzing password strength,
   estimating entropy and crack resistance, generating secure passwords,
   and checking passwords against known breach data.<br>
   Available as a <strong>C++17 terminal app</strong> and as a <strong>free web tool</strong>.
